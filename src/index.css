@@ -1,78 +1,278 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/pixelify-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/press-start-2p-latin.woff2") format("woff2");
+}
+
+#about,
+#projects,
+#contact,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
   body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #FFFDF5;
-    color: #000000;
+    font-family: "Pixelify Sans", "Plus Jakarta Sans", sans-serif;
+    background-color: #fff4e2;
+    color: #1b1b2f;
     overflow-x: hidden;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Press Start 2P", monospace;
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background: #ffd93d;
+    color: #1b1b2f;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    transform: translateZ(0);
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(27, 27, 47, 0.045) 0 1px,
+      transparent 1px 3px
+    );
   }
 }
 
-/* Neo Brutalism Utilities */
-.neo-border {
-  border: 3.5px solid #000000;
+.font-pixel {
+  font-family: "Press Start 2P", monospace;
 }
 
-.neo-border-lg {
-  border: 4px solid #000000;
+.font-body {
+  font-family: "Pixelify Sans", "Plus Jakarta Sans", sans-serif;
 }
 
-.neo-shadow {
-  box-shadow: 5px 5px 0px 0px #000000;
+.bg-pixel-grid {
+  background-image: radial-gradient(#1b1b2f 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
-.neo-shadow-lg {
-  box-shadow: 8px 8px 0px 0px #000000;
+.bg-pixel-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
-.neo-shadow-sm {
-  box-shadow: 3px 3px 0px 0px #000000;
+.pixel-shadow {
+  box-shadow: 6px 6px 0 0 #1b1b2f;
 }
 
-.neo-shadow-xl {
-  box-shadow: 12px 12px 0px 0px #000000;
+.pixel-shadow-sm {
+  box-shadow: 4px 4px 0 0 #1b1b2f;
 }
 
-.neo-btn {
-  border: 3.5px solid #000000;
-  box-shadow: 4px 4px 0px 0px #000000;
-  font-weight: 800;
-  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.pixel-shadow-lg {
+  box-shadow: 10px 10px 0 0 #1b1b2f;
 }
 
-.neo-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px 0px #000000;
+.pixel-shadow-pink {
+  box-shadow: 6px 6px 0 0 #ff6b9d;
 }
 
-.neo-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px 0px #000000;
+.pixel-shadow-yellow {
+  box-shadow: 6px 6px 0 0 #ffd93d;
 }
 
-/* Custom scrollbar in Neo style */
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.pixel-spark {
+  width: 6px;
+  height: 6px;
+  background: #ffd93d;
+  box-shadow:
+    0 -6px 0 #ffd93d,
+    0 6px 0 #ffd93d,
+    -6px 0 0 #ffd93d,
+    6px 0 0 #ffd93d;
+}
+
+.text-shadow-pixel {
+  text-shadow: 3px 3px 0 #ffd93d, 6px 6px 0 #1b1b2f;
+}
+
+.text-shadow-pixel-pink {
+  text-shadow: 3px 3px 0 #ff6b9d, 6px 6px 0 #1b1b2f;
+}
+
+.text-shadow-pixel-white {
+  text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.45), 6px 6px 0 #1b1b2f;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes pixel-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-blink {
+  animation: blink 0.9s steps(1, end) infinite;
+}
+
+.animate-pixel-float {
+  animation: pixel-float 2.2s ease-in-out infinite;
+}
+
+.animate-pixel-float-slow {
+  animation: pixel-float 3s ease-in-out infinite;
+}
+
+.animate-pixel-bob {
+  animation: pixel-bob 1.3s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: pop-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-marquee {
+  animation: marquee 18s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.group:hover .group-hover-wiggle {
+  animation: wiggle 0.3s ease-in-out 2;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-blink,
+  .animate-pixel-float,
+  .animate-pixel-float-slow,
+  .animate-pixel-bob,
+  .animate-pop,
+  .animate-marquee,
+  .group:hover .group-hover-wiggle {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 14px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFE600;
-  border-left: 3px solid #000000;
+  background: #fff4e2;
+  border-left: 4px solid #1b1b2f;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #000000;
-  border-radius: 0px;
+  background: #1b1b2f;
+  border: 3px solid #fff4e2;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF5722;
+  background: #ff6b9d;
 }
