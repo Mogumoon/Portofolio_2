@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, project1, project2, project3 } from "./img";
+import { profile, project1, project2, project3, project4 } from "./img";
 import {
   FaHtml5,
   FaCss3Alt,
@@ -102,6 +102,14 @@ export default function Portfolio() {
       tag: "Frontend",
       bgColor: "bg-[#FF6B9D]",
     },
+    {
+      title: "Campus Thrift",
+      desc: "Campus marketplace for pre-loved student goods with offers, wishlist, and COD flows.",
+      link: "https://campus-thrift-psi.vercel.app/",
+      image: project4,
+      tag: "Full Stack",
+      bgColor: "bg-[#B983FF]",
+    },
   ];
 
   const techStack = [
@@ -118,7 +126,7 @@ export default function Portfolio() {
   ];
 
   const stats = [
-    { value: "03", label: "Quests Done" },
+    { value: "04", label: "Quests Done" },
     { value: "10", label: "Items Equipped" },
     { value: "24/7", label: "Grind Mode" },
   ];
